@@ -1,0 +1,61 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Car Wash API",
+    "version": "1.0.0",
+    "description": "API documentation for Car Wash system."
+  },
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "summary": "Register a new user",
+        "responses": { "201": { "description": "User registered" } }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Login user",
+        "responses": { "200": { "description": "User logged in" } }
+      }
+    },
+    "/api/cars": {
+      "get": { "summary": "Get all my cars", "responses": { "200": { "description": "List of cars" } } },
+      "post": { "summary": "Add a new car", "responses": { "201": { "description": "Car added" } } }
+    },
+    "/api/cars/{id}": {
+      "delete": {
+        "summary": "Delete a car by ID",
+        "parameters": [ { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } } ],
+        "responses": { "200": { "description": "Car deleted" } }
+      }
+    },
+    "/api/orders": {
+      "get": { "summary": "Get my orders", "responses": { "200": { "description": "List of orders" } } },
+      "post": { "summary": "Create a new order", "responses": { "201": { "description": "Order created" } } }
+    },
+    "/api/orders/{id}/accept": {
+      "patch": {
+        "summary": "Accept an order (worker)",
+        "parameters": [ { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } } ],
+        "responses": { "200": { "description": "Order accepted" } }
+      }
+    },
+    "/api/orders/{id}/status": {
+      "patch": {
+        "summary": "Update order status (worker)",
+        "parameters": [ { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } } ],
+        "responses": { "200": { "description": "Order status updated" } }
+      }
+    },
+    "/api/reviews": {
+      "get": { "summary": "Get all reviews", "responses": { "200": { "description": "List of reviews" } } },
+      "post": { "summary": "Add a review", "responses": { "201": { "description": "Review added" } } }
+    },
+    "/api/payments": {
+      "post": { "summary": "Create a payment", "responses": { "201": { "description": "Payment created" } } }
+    },
+    "/api/notifications": {
+      "get": { "summary": "Get notifications", "responses": { "200": { "description": "List of notifications" } } }
+    }
+  }
+}
